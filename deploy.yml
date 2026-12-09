@@ -1,0 +1,29 @@
+---
+- name: Deploy Portfolio
+  hosts: portfolio
+  gather_facts: yes
+
+  tasks:
+    - name: Asegurar directorio del proyecto
+      ansible.builtin.file:
+        path: "{{ project_path }}"
+        state: directory
+        owner: pablocostas
+        group: pablocostas
+        mode: "0755"
+      become: no
+
+    - name: Enviar carpeta dist
+      ansible.builtin.copy:
+        src: dist/
+        dest: "{{ project_path }}"
+        owner: pablocostas
+        group: pablocostas
+        mode: "0755"
+      become: no
+
+    - name: Reiniciar Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+      become: yes
