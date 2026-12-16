@@ -139,6 +139,18 @@ const translations = {
     es: 'Desarrollador, Administrador de Sistemas y Especialista en Ciberseguridad',
     en: 'Developer, Systems Administrator and Cybersecurity Specialist',
   },
+  notFoundTitulo: {
+    es: 'Página no encontrada',
+    en: 'Page not found',
+  },
+  notFoundDescripcion: {
+    es: 'La página que buscas no existe o ha cambiado de sitio.',
+    en: 'The page you are looking for does not exist or has moved.',
+  },
+  volverInicio: {
+    es: 'Volver al inicio',
+    en: 'Back to home',
+  },
 } as const
 
 export type TextKey = keyof typeof translations

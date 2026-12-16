@@ -1,0 +1,47 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { useLocalizedText, defaultLocale } from '@/i18n/text'
+
+const locale = defaultLocale
+---
+
+<Layout locale={locale} showLanguageSwitcher={false}>
+  <main class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+    <p class="text-6xl sm:text-8xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+      404
+    </p>
+    <h1
+      class="mt-4 text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white"
+      data-es={useLocalizedText(locale, 'notFoundTitulo')}
+      data-en={useLocalizedText('en', 'notFoundTitulo')}
+    >
+      {useLocalizedText(locale, 'notFoundTitulo')}
+    </h1>
+    <p
+      class="mt-2 text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-md"
+      data-es={useLocalizedText(locale, 'notFoundDescripcion')}
+      data-en={useLocalizedText('en', 'notFoundDescripcion')}
+    >
+      {useLocalizedText(locale, 'notFoundDescripcion')}
+    </p>
+    <a
+      href={locale === 'en' ? '/en/' : '/'}
+      class="mt-8 rounded-full bg-black text-white dark:bg-white dark:text-black py-3 px-6 text-sm sm:text-base font-medium hover:scale-105 transition-transform"
+      data-es-href={locale === 'en' ? '/en/' : '/'}
+      data-en-href="/en/"
+    >
+      {useLocalizedText(locale, 'volverInicio')}
+    </a>
+  </main>
+
+  <script is:inline>
+    const stored = document.cookie.match(/(?:^|;\s*)lang=(es|en)/)?.[1]
+    const lang = stored ?? (navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es')
+    document.documentElement.lang = lang
+    document.querySelectorAll('[data-es]').forEach(el => {
+      el.textContent = el.dataset[lang]
+    })
+    const link = document.querySelector('[data-es-href]')
+    if (link) link.href = lang === 'en' ? link.dataset.enHref : link.dataset.esHref
+  </script>
+</Layout>

@@ -7,9 +7,10 @@ import { useLocalizedText, defaultLocale, type Locale } from '@/i18n/text'
 
 interface Props {
   locale?: Locale
+  showLanguageSwitcher?: boolean
 }
 
-const { locale = defaultLocale } = Astro.props
+const { locale = defaultLocale, showLanguageSwitcher = true } = Astro.props
 
 const pathname = Astro.url.pathname
 const stripped = pathname.replace(/^\/en(?=\/|$)/, '') || '/'
@@ -94,34 +95,39 @@ const description = useLocalizedText(locale, 'siteDescription')
         sameAs: [SITE],
       })}
     ></script>
-    <nav
-      aria-label="Language"
-      class="fixed top-4 right-4 sm:right-8 z-50 flex items-center gap-1 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 border border-zinc-200/50 dark:border-zinc-700/50 shadow-sm"
-    >
-      <a
-        href={esHref}
-        aria-current={locale === 'es' ? 'page' : undefined}
-        class={
-          locale === 'es'
-            ? 'text-black dark:text-white'
-            : 'hover:text-black dark:hover:text-white transition-colors'
-        }
+    {showLanguageSwitcher && (
+      <nav
+        aria-label="Language"
+        class="fixed top-4 right-4 sm:right-8 z-50 flex items-center gap-1 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 border border-zinc-200/50 dark:border-zinc-700/50 shadow-sm"
       >
-        ES
-      </a>
-      <span class="opacity-40">/</span>
-      <a
-        href={enHref}
-        aria-current={locale === 'en' ? 'page' : undefined}
-        class={
-          locale === 'en'
-            ? 'text-black dark:text-white'
-            : 'hover:text-black dark:hover:text-white transition-colors'
-        }
-      >
-        EN
-      </a>
-    </nav>
+        <a
+          href={esHref}
+          aria-current={locale === 'es' ? 'page' : undefined}
+          class={
+            locale === 'es'
+              ? 'text-black dark:text-white'
+              : 'hover:text-black dark:hover:text-white transition-colors'
+          }
+        >
+          ES
+        </a>
+        <span class="opacity-40">/</span>
+        <a
+          href={enHref}
+          aria-current={locale === 'en' ? 'page' : undefined}
+          class={
+            locale === 'en'
+              ? 'text-black dark:text-white'
+              : 'hover:text-black dark:hover:text-white transition-colors'
+          }
+        >
+          EN
+        </a>
+      </nav>
+    )}
     <slot />
   </body>
+  <script is:inline>
+    document.cookie = `lang=${document.documentElement.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
+  </script>
 </html>

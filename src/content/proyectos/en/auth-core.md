@@ -3,7 +3,7 @@ route: 'auth-core'
 title: 'auth-core — Authentication Library in Rust'
 description: 'Reusable authentication library for axum and PostgreSQL: JWT access tokens, rotating refresh tokens with theft detection, Argon2id, email verification, password reset and OAuth (GitHub and Google) with PKCE. All tables live in the auth schema and the logic stays in one place to be imported by several services.'
 heroImage: 'auth-core'
-pubDate: '2026-12-16's
+pubDate: '2026-12-16'
 githubRepo: 'https://github.com/PC0staS/auth-core'
 tags: ['Rust', 'Axum', 'PostgreSQL', 'OAuth']
 ---
