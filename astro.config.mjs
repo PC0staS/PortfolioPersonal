@@ -8,6 +8,11 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   site: "https://pablocostas.dev",
+  i18n: {
+    locales: ["es", "en"],
+    defaultLocale: "es",
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [react(), mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

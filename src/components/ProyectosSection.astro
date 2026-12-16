@@ -1,17 +1,24 @@
 ---
 import ProyectosAnimated from '@/components/ProyectosAnimated'
 import { getCollection } from 'astro:content'
+import type { Locale } from '@/i18n/text'
 
-const allProyectos = await getCollection('proyectos')
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const allProyectos = await getCollection('proyectos', p => p.id.startsWith(`${locale}/`))
 const proyectos = allProyectos
   .map(p => ({
-    slug: p.id,
+    slug: p.data.route ?? p.id.replace(/^[^/]+\//, ''),
     title: p.data.title,
     description: p.data.description,
     heroImage: p.data.heroImage,
     githubRepo: p.data.githubRepo,
     demoLink: p.data.demoLink,
-    route: p.data.route ?? p.id,
+    route: p.data.route ?? p.id.replace(/^[^/]+\//, ''),
     tags: p.data.tags ?? [],
     pubDate: p.data.pubDate,
   }))
@@ -20,4 +27,4 @@ const proyectos = allProyectos
 const allTags = [...new Set(proyectos.flatMap(p => p.tags))].sort()
 ---
 
-<ProyectosAnimated client:load proyectos={proyectos} allTags={allTags} />
+<ProyectosAnimated client:load proyectos={proyectos} allTags={allTags} locale={locale} />

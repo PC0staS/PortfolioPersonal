@@ -1,21 +1,29 @@
 ---
-import "../styles/globals.css";
-import "../styles/mdx.css";
-import { ClientRouter } from "astro:transitions";
-import { cloudinaryUrl, PROFILE_IMAGE_ID } from "@/lib/cloudinary";
+import '../styles/globals.css'
+import '../styles/mdx.css'
+import { ClientRouter } from 'astro:transitions'
+import { cloudinaryUrl, PROFILE_IMAGE_ID } from '@/lib/cloudinary'
+import { useLocalizedText, defaultLocale, type Locale } from '@/i18n/text'
 
-const SITE = "https://pablocostas.dev";
-const ogImage = cloudinaryUrl(
-  PROFILE_IMAGE_ID,
-  "f_jpg,q_auto,c_fill,g_face,w_1200,h_630",
-);
-const title = "Pablo Costas - Desarrollador, Sistemas y Ciberseguridad";
-const description =
-  "Portfolio de Pablo Costas — Técnico Superior en ASIR y especialista en ciberseguridad. Desarrollador y administrador de sistemas en Adealoxica Ingeniería, estudiante de DAM y formación en seguridad ofensiva.";
+interface Props {
+  locale?: Locale
+}
+
+const { locale = defaultLocale } = Astro.props
+
+const pathname = Astro.url.pathname
+const stripped = pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+const esHref = stripped
+const enHref = `/en${stripped === '/' ? '/' : stripped}`
+
+const SITE = 'https://pablocostas.dev'
+const ogImage = cloudinaryUrl(PROFILE_IMAGE_ID, 'f_jpg,q_auto,c_fill,g_face,w_1200,h_630')
+const title = useLocalizedText(locale, 'siteTitle')
+const description = useLocalizedText(locale, 'siteDescription')
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +55,7 @@ const description =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Pablo Costas" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -64,16 +72,8 @@ const description =
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
 
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#ffffff"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#0e0e0e"
-    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e0e" />
 
     <ClientRouter />
     <slot name="head" />
@@ -85,16 +85,43 @@ const description =
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: "Pablo Costas",
-        jobTitle:
-          "Desarrollador, Administrador de Sistemas y Especialista en Ciberseguridad",
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Pablo Costas',
+        jobTitle: useLocalizedText(locale, 'jobTitle'),
         url: SITE,
         image: ogImage,
         sameAs: [SITE],
       })}
     ></script>
+    <nav
+      aria-label="Language"
+      class="fixed top-4 right-4 sm:right-8 z-50 flex items-center gap-1 rounded-full bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 border border-zinc-200/50 dark:border-zinc-700/50 shadow-sm"
+    >
+      <a
+        href={esHref}
+        aria-current={locale === 'es' ? 'page' : undefined}
+        class={
+          locale === 'es'
+            ? 'text-black dark:text-white'
+            : 'hover:text-black dark:hover:text-white transition-colors'
+        }
+      >
+        ES
+      </a>
+      <span class="opacity-40">/</span>
+      <a
+        href={enHref}
+        aria-current={locale === 'en' ? 'page' : undefined}
+        class={
+          locale === 'en'
+            ? 'text-black dark:text-white'
+            : 'hover:text-black dark:hover:text-white transition-colors'
+        }
+      >
+        EN
+      </a>
+    </nav>
     <slot />
   </body>
 </html>

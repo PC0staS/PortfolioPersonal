@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react'
 import ProyectoCard from '@/components/proyectoCards'
+import { useLocalizedText, type Locale } from '@/i18n/text'
 
 interface Proyecto {
   slug: string
@@ -16,9 +17,10 @@ interface Proyecto {
 interface Props {
   proyectos: Proyecto[]
   allTags: string[]
+  locale: Locale
 }
 
-export default function ProyectosAnimated({ proyectos, allTags }: Props) {
+export default function ProyectosAnimated({ proyectos, allTags, locale }: Props) {
   const [activeTags, setActiveTags] = useState<string[]>([])
 
   const tagCounts = useMemo(() => {
@@ -43,10 +45,10 @@ export default function ProyectosAnimated({ proyectos, allTags }: Props) {
       {/* Encabezado */}
       <div className="text-center mb-8">
         <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white mb-2">
-          Proyectos
+          {useLocalizedText(locale, 'proyectosTitulo')}
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 max-w-lg mx-auto">
-          Una selección de lo que he construido. Usa los filtros para encontrar algo concreto.
+          {useLocalizedText(locale, 'proyectosSubtitulo')}
         </p>
       </div>
 
@@ -60,7 +62,7 @@ export default function ProyectosAnimated({ proyectos, allTags }: Props) {
               : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-500'
           }`}
         >
-          Todos
+          {useLocalizedText(locale, 'todos')}
           <span className="ml-1.5 text-xs opacity-60">{proyectos.length}</span>
         </button>
         {allTags.map(tag => (
@@ -83,22 +85,25 @@ export default function ProyectosAnimated({ proyectos, allTags }: Props) {
       {filtered.length === 0 ? (
         <div className="text-center py-16">
           <p className="text-zinc-400 dark:text-zinc-500 text-lg font-medium">
-            No se encontraron proyectos
+            {useLocalizedText(locale, 'sinProyectos')}
           </p>
           <p className="text-zinc-400/70 dark:text-zinc-500/70 text-sm mt-1">
-            Prueba con otros filtros
+            {useLocalizedText(locale, 'pruebaFiltros')}
           </p>
           <button
             onClick={() => setActiveTags([])}
             className="mt-4 text-sm text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white underline cursor-pointer transition-colors"
           >
-            Limpiar filtros
+            {useLocalizedText(locale, 'limpiarFiltros')}
           </button>
         </div>
       ) : (
         <>
           <p className="text-xs text-zinc-400 dark:text-zinc-500 mb-4">
-            Mostrando {filtered.length} de {proyectos.length} proyectos
+            {useLocalizedText(locale, 'mostrando', {
+              shown: filtered.length,
+              total: proyectos.length,
+            })}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-6xl mx-auto">
             {filtered.map(proyecto => (
@@ -112,6 +117,7 @@ export default function ProyectosAnimated({ proyectos, allTags }: Props) {
                 tags={proyecto.tags}
                 pubDate={proyecto.pubDate}
                 description={proyecto.description}
+                locale={locale}
               />
             ))}
           </div>

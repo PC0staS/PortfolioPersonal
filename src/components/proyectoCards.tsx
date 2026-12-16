@@ -1,23 +1,25 @@
-import type { MouseEvent } from "react";
-import { cloudinaryUrl } from "@/lib/cloudinary";
+import type { MouseEvent } from 'react'
+import { cloudinaryUrl } from '@/lib/cloudinary'
+import { useLocalizedText, localePath, type Locale } from '@/i18n/text'
 
-function formatDate(date: Date): string {
-  return date.toLocaleDateString("es-ES", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+function formatDate(date: Date, locale: Locale): string {
+  return date.toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  })
 }
 
 interface Props {
-  route: string;
-  title: string;
-  photo: string;
-  repo: string;
-  demolink: string;
-  tags: string[];
-  pubDate: Date;
-  description: string;
+  route: string
+  title: string
+  photo: string
+  repo: string
+  demolink: string
+  tags: string[]
+  pubDate: Date
+  description: string
+  locale: Locale
 }
 
 export default function ProyectoCards({
@@ -29,22 +31,23 @@ export default function ProyectoCards({
   tags,
   pubDate,
   description,
+  locale,
 }: Props) {
   const goRepo = (e: MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    window.open(repo, "_blank", "noopener,noreferrer");
-  };
+    e.preventDefault()
+    e.stopPropagation()
+    window.open(repo, '_blank', 'noopener,noreferrer')
+  }
 
   const goDemo = (e: MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (demolink) window.open(demolink, "_blank", "noopener,noreferrer");
-  };
+    e.preventDefault()
+    e.stopPropagation()
+    if (demolink) window.open(demolink, '_blank', 'noopener,noreferrer')
+  }
 
   return (
     <a
-      href={`/proyectos/${route}`}
+      href={localePath(locale, `/proyectos/${route}`)}
       data-umami-event={`open-proyecto-${route}`}
       className="group relative flex flex-col h-full rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 hover:shadow-lg hover:shadow-zinc-200/50 dark:hover:shadow-black/30 transition-all duration-300"
     >
@@ -52,7 +55,7 @@ export default function ProyectoCards({
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
         {photo ? (
           <img
-            src={cloudinaryUrl(photo, "c_scale,w_600,f_auto,q_auto")}
+            src={cloudinaryUrl(photo, 'c_scale,w_600,f_auto,q_auto')}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
@@ -60,14 +63,14 @@ export default function ProyectoCards({
         ) : (
           <div className="h-full w-full flex items-center justify-center">
             <span className="text-zinc-300 dark:text-zinc-600 text-sm font-medium">
-              Sin imagen
+              {useLocalizedText(locale, 'sinImagen')}
             </span>
           </div>
         )}
         {/* Badge de fecha */}
         <div className="absolute top-3 left-3">
           <span className="rounded-lg bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 shadow-sm">
-            {formatDate(new Date(pubDate))}
+            {formatDate(new Date(pubDate), locale)}
           </span>
         </div>
       </div>
@@ -133,7 +136,7 @@ export default function ProyectoCards({
         {/* Tags */}
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-auto">
-            {tags.map((tag) => (
+            {tags.map(tag => (
               <span
                 key={tag}
                 className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700/50"
@@ -145,5 +148,5 @@ export default function ProyectoCards({
         )}
       </div>
     </a>
-  );
+  )
 }

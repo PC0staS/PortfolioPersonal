@@ -1,14 +1,17 @@
 Añadir, quitar o mover titulaciones y certificaciones
 =====================================================
 
-Cada entrada es un archivo .md independiente en esta carpeta.
+Cada entrada es un archivo .md independiente, una versión por idioma:
+  es/<archivo>.md  (español)
+  en/<archivo>.md  (inglés)
 No hace falta tocar ningún componente ni código TypeScript.
 
 AÑADIR
 ------
-1. Duplica un archivo .md existente (por ejemplo asir.md).
-2. Renombra el archivo, por ejemplo: ccnp.md.
-3. Edita sus campos:
+1. Duplica un archivo .md existente (por ejemplo es/asir.md y en/asir.md).
+2. Renombra los dos archivos con el mismo nombre, por ejemplo: ccnp.md.
+3. Traduce los campos de texto en cada idioma (tipo, estado, orden y
+   entidad van iguales en los dos):
 
    tipo: titulacion | certificacion
    titulo: Nombre visible
@@ -20,7 +23,7 @@ AÑADIR
 
 QUITAR
 ------
-Borra el archivo .md correspondiente.
+Borra los dos archivos .md correspondientes (es/ y en/).
 
 MOVER
 -----

@@ -1,0 +1,16 @@
+---
+import ProyectoDetalle from '@/components/ProyectoDetalle.astro'
+import { getCollection } from 'astro:content'
+
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos', p => p.id.startsWith('en/'))
+  return proyectos.map(p => ({
+    params: { id: p.data.route ?? p.id.replace(/^[^/]+\//, '') },
+    props: { entry: p },
+  }))
+}
+
+const { entry } = Astro.props
+---
+
+<ProyectoDetalle entry={entry} locale="en" />
